@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Instagram Services — {{ SITE_NAME }}{% endblock %}
+{% block body %}
+<div style="text-align:center; margin: 30px 0;">
+  <h1 style="font-size: 36px; background: -webkit-linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 800;">
+    Instagram SMM Panel
+  </h1>
+  <p class="muted">Instant delivery. Real, high-quality engagement.</p>
+</div>
+
+<div class="grid">
+  {% for p in products %}
+    <article class="card product-card" style="padding:0; overflow:hidden; display:flex; flex-direction:column; border-color: #dc2743;">
+      {% set imgs = p.images|from_json %}
+      {% set img = imgs[0] if imgs else 'none' %}
+      
+      {% if img == 'default.jpg' or img == 'none' %}
+        {% set img_src = 'https://placehold.co/400x300/161d2e/dc2743?text=IG+Service' %}
+      {% elif img.startswith('http') %}
+        {% set img_src = img %}
+      {% else %}
+        {% set img_src = url_for('store.product_image', name=img) %}
+      {% endif %}
+      
+      <img src="{{ img_src }}" alt="{{ p.name }}" style="width:100%; height:180px; object-fit:cover;">
+      
+      <div style="padding:18px; display:flex; flex-direction:column; flex:1;">
+        <h2 style="font-size:20px; margin:0 0 10px 0;">{{ p.name }}</h2>
+        <p class="price" style="margin-top:auto; color:#dc2743;">₹{{ "%.2f"|format(p.price) }} <span style="font-size:14px; color:#93a2ba;">/ unit</span></p>
+        <a class="btn" style="width:100%; text-align:center; box-sizing:border-box; background:#dc2743;" href="{{ url_for('store.product', slug=p.slug) }}">Buy Now</a>
+      </div>
+    </article>
+  {% else %}
+    <p class="muted">No Instagram services available right now.</p>
+  {% endfor %}
+</div>
+{% endblock %}
